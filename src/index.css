@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primitive palette */
+    --primitive-sage: oklch(0.78 0.055 145);
+    --primitive-sage-light: oklch(0.88 0.038 145);
+    --primitive-ink: oklch(0.21 0.018 145);
+    --primitive-ink-soft: oklch(0.37 0.028 145);
+    --primitive-paper: oklch(0.985 0.006 95);
+    --primitive-crimson: oklch(0.56 0.19 12);
+    --primitive-crimson-dark: oklch(0.47 0.16 12);
+    --primitive-peach: oklch(0.82 0.12 57);
+
+    /* Semantic tokens */
+    --background: var(--primitive-sage);
+    --foreground: var(--primitive-ink);
+    --card: var(--primitive-paper);
+    --card-foreground: var(--primitive-ink);
+    --popover: var(--primitive-paper);
+    --popover-foreground: var(--primitive-ink);
+    --primary: var(--primitive-crimson);
+    --primary-foreground: var(--primitive-paper);
+    --secondary: var(--primitive-sage-light);
+    --secondary-foreground: var(--primitive-ink);
+    --muted: var(--primitive-sage-light);
+    --muted-foreground: var(--primitive-ink-soft);
+    --accent: var(--primitive-crimson);
+    --accent-foreground: var(--primitive-paper);
+    --destructive: var(--primitive-crimson);
+    --destructive-foreground: var(--primitive-paper);
+    --border: oklch(0.42 0.03 145 / 0.28);
+    --input: var(--border);
+    --ring: var(--primitive-crimson);
+    --radius: 0.5rem;
+
+    /* Component tokens */
+    --page-grid: oklch(0.21 0.018 145 / 0.065);
+    --panel: var(--primitive-paper);
+    --panel-muted: var(--primitive-sage-light);
+    --board: color-mix(in oklch, var(--primitive-peach) 76%, var(--primitive-paper));
+    --line: oklch(0.21 0.018 145 / 0.24);
+    --text-soft: var(--primitive-ink-soft);
+    --focus: var(--primitive-crimson);
+    --font-body: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    --font-display: "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  html {
+    min-width: 320px;
+    background: var(--background);
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    background-color: var(--background);
+    background-image:
+      linear-gradient(var(--page-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--page-grid) 1px, transparent 1px);
+    background-size: 80px 80px;
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  summary,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  button:not(:disabled),
+  summary,
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  summary:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.46;
+  }
+
+  ::selection {
+    color: var(--primitive-paper);
+    background: var(--primitive-crimson);
+  }
+}
